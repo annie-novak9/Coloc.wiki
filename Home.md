@@ -1,4 +1,6 @@
-# Overview
+# Design Doc
+
+##  Overview
 
 The vast majority of common diseases are not caused by a mutation in a single gene (i.e., following a Mendelian model) but rather by several genetic variants or single nucleotide polymorphisms (SNPs) and each one can have a varying effect on phenotype. We use Genome-wide association studies (GWAS) to identify which SNPs are highly associated with a complex disease trait. It’s important to note that association doesn’t imply causation. One reason we can’t make this assumption is due to linkage disequilibrium (LD), when a group of neighboring genetic variants are highly correlated to each other likely because they are inherited together during recombination. Often, a group of SNPs in LD can all appear significant in a GWAS, but only one SNP is likely the causal variant. In addition, over 90% of significant GWAS variants occur in non-coding regions (Cano-Gamez et al., 2020). This suggests that genetic variants are influencing disease traits indirectly through gene regulatory changes. By identifying the target genes of genetic variants, we can start to uncover the biological mechanism of a disease trait. However, associated loci found by GWAS can contain multiple genes, making it difficult to find associations between genetic variants and causal genes. 
 
@@ -6,19 +8,19 @@ One way to find the target genes of non-coding genetic variants is to integrate 
 
 This GWAS-pQTL colocalization pipeline provides a stream-lined way to prepare GWAS summary statistics, protein expression (pQTL) data, and LD patterns at loci (LD matrices) to input into the colocalization tool COLOC (an R package) for analysis. There are three main steps to this pipeline: building an LD matrix, formatting GWAS summary statistics and pQTL files, and, lastly, using the output from the previous two steps to perform COLOC analysis and produce a formatted output of the results. Using the colocalization results, a user can begin piecing together molecular mechanisms contributing to their complex trait and can identify candidate disease genes for future functional studies.
 
-## References
+### References
 
 Cano-Gamez, E., & Trynka, G. (2020). From GWAS to Function: Using Functional Genomics to Identify the Mechanisms Underlying Complex Diseases. Frontiers in genetics, 11, 424. https://doi.org/10.3389/fgene.2020.00424
 
 ***
 
-# Context
+## Context
 
 Although genomics has greatly advanced in the last couple of decades and the amount of genomic data collected continues to grow, there remains a large gap in genomic data for people of non-European descent. In the context of our project, there are tools to produce LD matrices for European genetic data but not for non-European genetic data. However, in order to use COLOC, the user must input LD matrices for the populations they will be analyzing, which may be non-European. To remedy this issue, this pipeline will create LD matrices for any populations input by the user. Therefore, users can easily conduct colocalization analysis without putting in the extra time to figure out how to create LD matrices for the diverse populations they may use. Even more broadly, this pipeline will automate generating properly formatted COLOC input in order to streamline colocalization analysis. 
 
 ***
 
-# Goals 
+## Goals 
 
 By the end of this semester, this project will produce a pipeline that automates COLOC input and analysis for a user in order to simplify the process. 
 
@@ -35,7 +37,7 @@ By the end of this semester, this project will produce a pipeline that automates
 
 ***
 
-# Proposed Solution
+## Proposed Solution
 
 When introduced to this project, we were given the following sitemap. It outlines the general approach that was taken when writing the scripts provided to us for this GWAS-pQTL colocalization pipeline. 
 
@@ -63,14 +65,14 @@ Below the steps are broken down in terms of the scripts provided to us. This flo
 
 ![workflow_and_legend](https://user-images.githubusercontent.com/79813488/111409137-6019e380-86a4-11eb-8b68-b292e163e5f7.PNG)
 
-## Importance of Tasks
+### Importance of Tasks
 1. Build a wrapper that automates the workflow presented above
 2. Add parameters in wrapper that allow the user to specify phenotypes, populations, population sample sizes, and chromosomes
 3. If the pipeline is completed ahead of schedule, incorporate the script that uses the COLOC results as input to output the significantly colocalized genes for the user 
 
 ***
 
-# Milestones
+## Milestones
 
 ![milestones](https://user-images.githubusercontent.com/79813488/111410846-7ffed680-86a7-11eb-87e3-de54c2b20de5.PNG)
 
