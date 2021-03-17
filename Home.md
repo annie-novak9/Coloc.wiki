@@ -24,6 +24,8 @@ By the end of this semester, this project will produce a pipeline that automates
 # Proposed Solution
 When introduced to this project, we were given the following sitemap for the general approach taken when writing the scripts provided to us for the GWAS-pQTL colocalization pipeline. 
 
+![commented_sitemap](https://user-images.githubusercontent.com/79813488/111405472-89377580-869e-11eb-90c1-c8a48c1fb5e5.PNG)
+
 
 
 
